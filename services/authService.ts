@@ -3,7 +3,7 @@ import {
   signInWithEmailAndPassword, 
   signOut,
   User,
-  updateProfile
+  updateProfile  
 } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
@@ -44,6 +44,15 @@ export const authService = {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       return userCredential.user;
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
+  },
+
+  async loginWithGoogle(): Promise<string> {
+    try {
+      const userCredential = "";
+      return userCredential;
     } catch (error: any) {
       throw new Error(error.message);
     }
